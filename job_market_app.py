@@ -461,6 +461,7 @@ def render_portal():
                 with st.expander(f"★ Saved jobs ({len(saved)})"):
                     for item in saved.values():
                         st.markdown(f"[{item['Title']}]({item['Link']}) · {item['Job Category']} · {item['Contract Type']} · {item['Pay']}")
+                    st.caption("Saved jobs last for this visit. Download the CSV to keep them.")
                     st.download_button("Download saved jobs (CSV)", pd.DataFrame(saved.values()).to_csv(index=False), "joblens_saved_jobs.csv", "text/csv")
                     st.button("Clear saved jobs", key="clear_saved", on_click=lambda: st.session_state.update(saved={}))
             for position, (_, row) in enumerate(view.head(shown).iterrows()):
